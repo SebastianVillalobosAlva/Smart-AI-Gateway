@@ -114,7 +114,7 @@ def test_units_give_up_after_a_few_tries(name, compose):
 
 
 def test_gpu_unit_matches_the_readme_commands():
-    readme = (ROOT / "README.md").read_text()
+    readme = (ROOT / "docs/REFERENCE.md").read_text()
     assert GPU.removeprefix("/usr/bin/") + " up -d" in readme
     assert "reset-failed" in readme
     # The CPU stack runs as app-assignment-1 (docs/DEPLOYMENT.md); a README

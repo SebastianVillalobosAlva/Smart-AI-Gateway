@@ -433,14 +433,14 @@ def _pct(value: float) -> str:
 
 
 def test_the_docs_state_the_catalog_numbers():
-    readme = (ROOT / "README.md").read_text()
+    readme = (ROOT / "docs/REFERENCE.md").read_text()
     runbook = (ROOT / "docs/MONITORING.md").read_text()
     small = CATALOG.target_value("answer_latency_p95_seconds", "small")
     large = CATALOG.target_value("answer_latency_p95_seconds", "large")
     early = CATALOG.target_value("model_failure_early_warning")
     request = CATALOG.target_value("request_latency_p95_alert_seconds")
     minimum = CATALOG.target_value("model_failure_min_samples")
-    for name, text in (("README.md", readme), ("docs/MONITORING.md", runbook)):
+    for name, text in (("docs/REFERENCE.md", readme), ("docs/MONITORING.md", runbook)):
         assert f"small under {small:g} s, large under {large:g} s" in text, name
         assert f"{_pct(CATALOG.target_value('availability'))} answered" in text, name
         assert (
@@ -461,7 +461,7 @@ def test_proposals_are_called_proposals_in_the_docs():
     # that states them says so, as the catalog does.
     assert CATALOG.targets["answer_latency_p95_seconds"].status == "proposal"
     assert CATALOG.targets["availability"].status == "proposal"
-    for path in ("README.md", "docs/MONITORING.md"):
+    for path in ("docs/REFERENCE.md", "docs/MONITORING.md"):
         text = (ROOT / path).read_text().lower()
         assert "proposal" in text, path
 

@@ -2,7 +2,7 @@
 
 For whoever runs the stack: the demo, the Jetstream2 deployment or a chaos test. It says how the gateway recovers on its own, where to look when something goes wrong, and what to do for each alert.
 
-The [README](../README.md#monitor-and-controller) explains each part in detail; this page puts them together. Everything here is what `main` does today. Thresholds are the defaults, and they are starting points for the mock prototype, not measured values. With the mock backends, latency and failure rates are simulated and say nothing about real models.
+The [README](REFERENCE.md#monitor-and-controller) explains each part in detail; this page puts them together. Everything here is what `main` does today. Thresholds are the defaults, and they are starting points for the mock prototype, not measured values. With the mock backends, latency and failure rates are simulated and say nothing about real models.
 
 ## How the gateway recovers on its own
 
@@ -197,7 +197,7 @@ It clears when most messages are routed by Jev again.
 Check which part is slow:
 - **The models:** with the mocks, latency is simulated, 120 ms for the small model and 350 ms for the large one. So in mock mode, high latency points elsewhere. With real models, check their servers.
 - **Jev:** each call can take up to its 2 s timeout before the rule router takes over.
-- **The database:** during an outage, each store write waits up to 2 s, and requests queue behind failed intervention saves (see [Storage](../README.md#storage)). Look for `Could not save` in the logs.
+- **The database:** during an outage, each store write waits up to 2 s, and requests queue behind failed intervention saves (see [Storage](REFERENCE.md#storage)). Look for `Could not save` in the logs.
 - **Fallbacks:** a request whose first model fails waits for that model before the other one answers.
 
 It clears when p95 drops back under 10 s.
