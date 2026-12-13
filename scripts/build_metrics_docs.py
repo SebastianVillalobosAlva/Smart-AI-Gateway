@@ -45,7 +45,7 @@ def build(catalog: Catalog) -> str:
         "`uv run python scripts/build_metrics_docs.py`; a test fails if this "
         "page is stale. The catalog holds what each metric means and the "
         "numbers built on top of the Prometheus series (which are listed in "
-        "the [README](../README.md#metrics-and-prometheus)). Settings that differ per "
+        "the [README](REFERENCE.md#metrics-and-prometheus)). Settings that differ per "
         "deployment stay `APP_` settings in `config.py`; an entry only names "
         "them. `tests/test_metrics_catalog.py` fails when the dashboard, the "
         "alerts or the docs stop matching it.",

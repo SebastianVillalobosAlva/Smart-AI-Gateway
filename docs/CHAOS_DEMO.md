@@ -59,7 +59,7 @@ Metrics are scraped every 15 seconds, so they trail the live screen by up to tha
 docker compose up -d --wait
 ```
 
-This returns to the normal stack without the demo override (and without its public token). If you want to keep the demo stack running, use the [operator routes](../README.md#operator-routes) to clear faults and enable both models.
+This returns to the normal stack without the demo override (and without its public token). If you want to keep the demo stack running, use the [operator routes](REFERENCE.md#operator-routes) to clear faults and enable both models.
 
 ## If something goes wrong
 

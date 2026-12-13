@@ -1,6 +1,6 @@
 # Metric definitions
 
-Generated from [`config/metrics.yaml`](../config/metrics.yaml), the metrics catalog. Edit the YAML and run `uv run python scripts/build_metrics_docs.py`; a test fails if this page is stale. The catalog holds what each metric means and the numbers built on top of the Prometheus series (which are listed in the [README](../README.md#metrics-and-prometheus)). Settings that differ per deployment stay `APP_` settings in `config.py`; an entry only names them. `tests/test_metrics_catalog.py` fails when the dashboard, the alerts or the docs stop matching it.
+Generated from [`config/metrics.yaml`](../config/metrics.yaml), the metrics catalog. Edit the YAML and run `uv run python scripts/build_metrics_docs.py`; a test fails if this page is stale. The catalog holds what each metric means and the numbers built on top of the Prometheus series (which are listed in the [README](REFERENCE.md#metrics-and-prometheus)). Settings that differ per deployment stay `APP_` settings in `config.py`; an entry only names them. `tests/test_metrics_catalog.py` fails when the dashboard, the alerts or the docs stop matching it.
 
 Target status: *proposal* was picked from medians and not measured, *starting point* is a prototype alert threshold, *goal* is a stated aim. None of these is a measured result.
 
@@ -26,7 +26,7 @@ Target status: *proposal* was picked from medians and not measured, *starting po
 - **Unit:** ratio; **kind:** ratio
 - **Status:** derived in PromQL
 - **Target:** at most `chat_unavailable_alert`
-- **Used by:** alert:ChatMostlyFailing; docs:README.md; docs:docs/MONITORING.md
+- **Used by:** alert:ChatMostlyFailing; docs:docs/REFERENCE.md; docs:docs/MONITORING.md
 - **PromQL** over 5 minutes:
 
   ```promql
@@ -80,7 +80,7 @@ p95 time to answer a request, per model, measured inside the gateway. 503s are n
 - **Unit:** seconds; **kind:** latency
 - **Status:** derived in PromQL
 - **Target:** at most `answer_latency_p95_seconds`
-- **Used by:** grafana:p95 latency vs target (small 2 s, large 4 s); docs:README.md; docs:docs/MONITORING.md
+- **Used by:** grafana:p95 latency vs target (small 2 s, large 4 s); docs:docs/REFERENCE.md; docs:docs/MONITORING.md
 - **PromQL** over 5 minutes (small model shown):
 
   ```promql

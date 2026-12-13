@@ -85,7 +85,7 @@ metrics:
            + ((sum($fn(gateway_chat_requests_total[$window]))) or vector(0)))
     target: chat_unavailable_alert
     direction: max
-    used_by: [alert:ChatMostlyFailing, "docs:README.md", "docs:docs/MONITORING.md"]
+    used_by: [alert:ChatMostlyFailing, "docs:docs/REFERENCE.md", "docs:docs/MONITORING.md"]
 
   chat_availability:
     description: Share of chat requests answered without a 503.
@@ -130,7 +130,7 @@ metrics:
         gateway_chat_answer_latency_seconds_bucket{model="$for_model"}[$window])))
     target: answer_latency_p95_seconds
     direction: max
-    used_by: ["grafana:p95 latency vs target (small 2 s, large 4 s)", "docs:README.md", "docs:docs/MONITORING.md"]
+    used_by: ["grafana:p95 latency vs target (small 2 s, large 4 s)", "docs:docs/REFERENCE.md", "docs:docs/MONITORING.md"]
 
   answer_latency_within_target:
     description: >-

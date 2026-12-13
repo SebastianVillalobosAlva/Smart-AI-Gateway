@@ -65,7 +65,7 @@ Optional settings, added to `env/.env` with `nano env/.env`:
 | `APP_OPERATOR_TOKEN` | Operator routes. Use a long random value, never the demo token |
 | `APP_PROVIDER_MODE=real`, `APP_VLLM_SMALL_BASE_URL`, `APP_VLLM_LARGE_BASE_URL` | Real Qwen. The key is not written here; see [Real Qwen](#real-qwen-optional) |
 
-The README's [Configuration and env files](../README.md#configuration-and-env-files) section lists every setting.
+The README's [Configuration and env files](REFERENCE.md#configuration-and-env-files) section lists every setting.
 
 **3. Build and start.**
 
@@ -90,7 +90,7 @@ You should see:
 - The health response starting with JSON that contains `"status":"ok"`.
 - The smoke test ending in `PASS: frontend, docs, health, chat and history through http://localhost:8080`. It reads the Jev and Qwen modes from `/v1/health` and prints `Stack: Jev real, Qwen real` (or `mock`) first, so run the same command for either stack. With mock Jev it checks the route and the intent of each message. With real Jev it checks that each reply came from Jev (not the rule router) and from the model on Jev's route; it does not check which route Jev picks. With real Qwen the intent and format check are printed, not checked. Real Jev makes three paid TypeSafe calls (one per chat); a failure that says `expected real Jev, got rule` means Jev fell back and should be looked at.
 
-**5. Install start at boot** (once per instance). See [Start at boot](../README.md#start-at-boot) for what the unit does.
+**5. Install start at boot** (once per instance). See [Start at boot](REFERENCE.md#start-at-boot) for what the unit does.
 
 ```bash
 PROJECT=app-assignment-1
@@ -192,7 +192,7 @@ You should see `"status":"ok"`.
 
 **Database changes.** Migrations are one-way: nothing undoes a migration. Old code runs against a newer schema only when the change was additive (a new table or a nullable column). A migration that removes or renames something must be split into steps (expand, then contract in a later release) so the version you might roll back to still works. If a rollback fails on the schema, restore the backup you took before the deploy; see [Restore](#5-restore).
 
-**Not the same thing: a model release rollback.** The gateway also rolls a *model's* release back by itself when a new release fails while watched (see [README, Releases and rollback](../README.md#releases-and-rollback)). That changes which version a model serves, not which gateway code runs. An operator can do it too:
+**Not the same thing: a model release rollback.** The gateway also rolls a *model's* release back by itself when a new release fails while watched (see [README, Releases and rollback](REFERENCE.md#releases-and-rollback)). That changes which version a model serves, not which gateway code runs. An operator can do it too:
 
 ```bash
 curl -s -X POST -H "Authorization: Bearer $APP_OPERATOR_TOKEN" \
