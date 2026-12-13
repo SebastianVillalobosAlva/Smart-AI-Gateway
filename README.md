@@ -4,7 +4,7 @@ Self-healing LLM gateway for banking support. It routes each message to Qwen3-1.
 
 Team project for DSAN 6700 (App Deployment), Georgetown, Fall 2026. This is Sebastian Villalobos's fork of the team repository, [sv642-hub/app-assignment-1](https://github.com/sv642-hub/app-assignment-1).
 
-![Architecture](docs/architecture.svg)
+![Request flow and self-healing loop](docs/workflow.svg)
 
 ## What it does
 
@@ -67,6 +67,7 @@ Open http://localhost:8080. By default Jev and both Qwen models are mocks, so no
 
 - [docs/REFERENCE.md](docs/REFERENCE.md): the full original README (API, configuration, deployment, evaluation)
 - [docs/MONITORING.md](docs/MONITORING.md): monitoring and recovery runbook
+- [docs/architecture.svg](docs/architecture.svg): the component diagram
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/POSTMORTEM.md](docs/POSTMORTEM.md), [discussion.pdf](discussion.pdf)
 - [AGENTS.md](AGENTS.md): module-by-module layout
 
